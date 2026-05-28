@@ -1,0 +1,179 @@
+version: "3.1"
+
+intents:
+  - ask_cloud_forecast
+  - select_leader
+  - select_start_month
+  - select_end_month
+  - select_format
+  - give_feedback
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+
+actions:
+  - action_generate_forecast
+  - action_restart
+  - action_send_excel_link
+
+entities:
+  - leader_val
+  - startMonth
+  - endMonth
+  - format_val
+  - feed_back
+
+forms:
+  cloud_forecast_form:
+    required_slots:
+      - leader
+      - start_month
+      - end_month
+      - format
+
+slots:
+  leader:
+    type: text
+    mappings: 
+      - type: from_entity
+        entity: leader_val
+  start_month:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: startMonth
+  end_month:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: endMonth
+  format: 
+    type: text
+    mappings:
+      - type: from_entity
+        entity: format_val
+  feedback: 
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: feed_back
+
+responses:
+  utter_ask_leader:
+    - text: "Sure, Please select the leader from the dropdown"
+      buttons:
+        - title: "Santosh Gupta"
+          payload: '/select_leader{{"leader_val":"Santosh Gupta"}}'
+        - title: "Magesh Bagavathi"
+          payload: '/select_leader{{"leader_val":"Magesh Bagavathi"}}'
+        - title: "Shyam Venkat"
+          payload: '/select_leader{{"leader_val":"Shyam Venkat"}}'
+        - title: "Venky Santhirahasan"
+          payload: '/select_leader{{"leader_val":"Venky Santhirahasan"}}'
+  utter_ask_start_month:
+    - text: "Select the start month you want me to forecast"
+      custom: 
+        payload: dropDown
+        name: start_month
+        data:
+          - label: "January"
+            value: "January"
+          - label: "February"
+            value: "February"
+          - label: "March"
+            value: "March"
+          - label: "April"
+            value: "April"
+          - label: "May"
+            value: "May"
+          - label: "June"
+            value: "June"
+          - label: "July"
+            value: "July"
+          - label: "August"
+            value: "August"
+          - label: "September"
+            value: "September"
+          - label: "October"
+            value: "October"
+          - label: "November"
+            value: "November"
+          - label: "December"
+            value: "December"
+  utter_ask_end_month:
+    - text: "Great, Please select the end month"
+      custom:
+        payload: dropDown
+        name: end_month
+        data:
+          - label: "January"
+            value: "January"
+          - label: "February"
+            value: "February"
+          - label: "March"
+            value: "March"
+          - label: "April"
+            value: "April"
+          - label: "May"
+            value: "May"
+          - label: "June"
+            value: "June"
+          - label: "July"
+            value: "July"
+          - label: "August"
+            value: "August"
+          - label: "September"
+            value: "September"
+          - label: "October"
+            value: "October"
+          - label: "November"
+            value: "November"
+          - label: "December"
+            value: "December"
+  utter_ask_format:
+    - text: "Which format you want me to visualize"
+      buttons: 
+        - title: "Table"
+          payload: '/select_format{{"format_val": "Table"}}'
+        - title: "Image"
+          payload: '/select_format{{"format_val": "Image"}}'
+  utter_submit_forecast:
+    - text: "Thanks! I have all the details. Generating your cloud forecast..."
+  utter_ask_feedback:
+    - text: "Please share your feedback"
+      buttons: 
+        - title: "👍"
+          payload: '/give_feedback{{\"feed_back\": \"positive\"}}'
+        - title: "👎"
+          payload: '/give_feedback{{\"feed_back\": \"negative\"}}'
+          
+  utter_thank_you:
+    - text: "Thanks for the feedback"
+
+  utter_greet:
+  - text: "Hey! How are you?"
+
+  utter_cheer_up:
+  - text: "Here is something to cheer you up:"
+    image: "https://i.imgur.com/nGF1K8f.jpg"
+
+  utter_did_that_help:
+  - text: "Did that help you?"
+
+  utter_happy:
+  - text: "Great, carry on!"
+
+  utter_goodbye:
+  - text: "Bye"
+
+  utter_iamabot:
+  - text: "I am a bot, powered by Rasa."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

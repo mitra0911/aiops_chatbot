@@ -1,0 +1,80 @@
+version: "3.1"
+rules: 
+
+- rule: Activate cloud forecast form
+  steps:
+    - intent: ask_cloud_forecast
+    - action: cloud_forecast_form
+    - active_loop: cloud_forecast_form
+
+- rule: Ask for leader
+  condition:
+    - active_loop: cloud_forecast_form
+    - slot_was_set:
+      - requested_slot: leader
+  steps:
+    - intent: select_leader
+    - action: utter_ask_leader
+
+- rule: Ask for start month
+  condition:
+    - active_loop: cloud_forecast_form
+    - slot_was_set:
+      - requested_slot: start_month
+  steps:
+    - intent: select_start_month
+    - action: utter_ask_start_month
+
+- rule: Ask for end month
+  condition:
+    - active_loop: cloud_forecast_form
+    - slot_was_set:
+      - requested_slot: end_month
+  steps:
+    - intent: select_end_month
+    - action: utter_ask_end_month
+
+- rule: Ask for format
+  condition:
+    - active_loop: cloud_forecast_form
+    - slot_was_set:
+      - requested_slot: format
+  steps:
+    - intent: select_format
+    - action: utter_ask_format
+
+- rule: submit cloud forecast form
+  condition:
+    - active_loop: cloud_forecast_form
+  steps:
+    - action: cloud_forecast_form
+    - active_loop: null
+    - action: utter_submit_forecast
+    - action: action_generate_forecast
+    - action: action_send_excel_link
+    - action: utter_ask_feedback
+
+- rule: Ask for feedback
+  steps:
+    - intent: give_feedback
+    - action: utter_thank_you
+  
+- rule: Restart conversation
+  steps:
+    - intent: restart
+    - action: action_restart
+
+- rule: Say hello
+  steps: 
+    - intent: greet
+    - action: utter_greet
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot

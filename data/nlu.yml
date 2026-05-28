@@ -1,0 +1,137 @@
+version: "3.1"
+
+nlu:
+
+- intent: ask_cloud_forecast
+  examples: |
+    - show me cloud forecast
+    - get me data on cloud forecast
+    - what is the estimation on cloud spend
+    - What will be cloud future spendings
+  
+- intent: select_leader
+  examples: |
+    - I chose Santosh Gupta
+    - Select leader Magesh 
+  
+- intent: select_start_month
+  examples: |
+    - I chose January
+    - Select month March
+    - My start month is May
+
+- intent: select_end_month
+  examples: |
+    - I chose April
+    - Select month november
+    - End forecast by August
+
+- intent: select_format
+  examples: |
+    - I chose table format
+    - Show me in image format
+
+- intent: give_feedback
+  examples: |
+    - 👍
+    - 👎
+    - thumbs up
+    - thumbs down 
+    - I liked it 
+    - I didn't like it
+
+- intent: restart
+  examples: |
+    - restart
+    - start over 
+    - reset everything
+    - I want to begin again
+
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+
+- intent: mood_great
+  examples: |
+    - perfect
+    - great
+    - amazing
+    - feeling like a king
+    - wonderful
+    - I am feeling very good
+    - I am great
+    - I am amazing
+    - I am going to save the world
+    - super stoked
+    - extremely good
+    - so so perfect
+    - so good
+    - so perfect
+
+- intent: mood_unhappy
+  examples: |
+    - my day was horrible
+    - I am sad
+    - I don't feel very well
+    - I am disappointed
+    - super sad
+    - I'm so sad
+    - sad
+    - very sad
+    - unhappy
+    - not good
+    - not very good
+    - extremly sad
+    - so saad
+    - so sad
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
